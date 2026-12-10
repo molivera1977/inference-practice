@@ -1109,6 +1109,11 @@ const app = {
     });
     select.querySelectorAll('.score-btn').forEach(el => { el.style.display = 'none'; });
     applyLocks(this.studentName);
+    // A guest sees the whole list open right away: every activity and level, none locked
+    // (Marcos 12/10: "i thought guests could just click whatever section?" → "Yes, open it")
+    const note = document.querySelector('#redo-list .ip-menu-note');
+    if (note) note.textContent = 'Guests: every activity and level is open. Tap any level to start.';
+    this.toggleRedo(true);
     this.checkResume();
   },
 
@@ -2718,7 +2723,7 @@ const app = {
 
   tryAgain() {
     stopConfetti();
-    this.toggleRedo(false);   // back to the path, list folded away
+    this.toggleRedo(SHARE_MODE);   // back to the path, list folded away (a guest's list stays open)
     this.timerSeconds = 0;
     this.show('start-screen');
     document.getElementById('welcome-panel').classList.add('hidden');
