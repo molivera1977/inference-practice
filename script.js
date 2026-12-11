@@ -39,7 +39,8 @@ const HOWTO_FILES = SHARE_MODE ? 'howto/guests' : 'howto/students';
 function howtoSeen() { try { return !!localStorage.getItem(HOWTO_SEEN_KEY); } catch (e) { return false; } }
 function howtoSources(video) {
   if (!video || video.dataset.files === HOWTO_FILES) return;
-  video.innerHTML = `<source src="${HOWTO_FILES}.webm?v=1" type="video/webm"><source src="${HOWTO_FILES}.mp4?v=1" type="video/mp4">`;
+  // ?v=2 (12/11 2:45 PM): new videos; the question screen no longer shows the right answer picked
+  video.innerHTML = `<source src="${HOWTO_FILES}.webm?v=2" type="video/webm"><source src="${HOWTO_FILES}.mp4?v=2" type="video/mp4">`;
   video.dataset.files = HOWTO_FILES;
   video.load();
 }
